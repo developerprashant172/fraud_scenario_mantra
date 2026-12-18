@@ -13,3 +13,7 @@ nest-asyncio
 numpy
 
 fastembed
+sqlalchemy[asyncio]>=2.0
+asyncpg
+httpx
+tzdata

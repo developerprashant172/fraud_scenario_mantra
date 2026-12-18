@@ -20,6 +20,8 @@ class FraudResponse(BaseModel):
 # ---------- REQUEST ----------
 class CompensationQuery(BaseModel):
     user_message: str
+    user_id: Optional[str] = None
+    session_id: Optional[str] = None
 
 
 # ---------- RESPONSE ----------
@@ -31,5 +33,15 @@ class CompensationResponse(BaseModel):
     other_info: str
     bank_name: Optional[str] = None
     links: Optional[dict] = None
+    request_id: Optional[str] = None
+    matched_rule_code: Optional[str] = None
+
+
+class CompensationFeedbackRequest(BaseModel):
+    request_id: str
+    is_helpful: Optional[bool] = None
+    corrected_rule_code: Optional[str] = None
+    corrected_eligible: Optional[bool] = None
+    notes: Optional[str] = None
 
 

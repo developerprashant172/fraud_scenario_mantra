@@ -1,0 +1,802 @@
+[
+  {
+    "test_id": 1,
+    "scenario_id": 1,
+    "scenario_name": "Failed UPI P2P Transfer",
+    "variation_type": "eligible_clear_tat_exceeded",
+    "expected_eligible": true,
+    "user_message": "I sent Rs 4,500 to my friend via Google Pay from my SBI account on 25 Nov 2026. The money got debited from my bank, transaction shows failed, and even after 10 days it is not reversed."
+  },
+  {
+    "test_id": 2,
+    "scenario_id": 1,
+    "scenario_name": "Failed UPI P2P Transfer",
+    "variation_type": "hinglish_colloquial",
+    "expected_eligible": true,
+    "user_message": "Bhai 28 november ko HDFC se PhonePe pe bhai ko 2000 bheje the, account se cut gaye par usko nahi mile aur abhi tak refund nahi aaya. Koi compensation milega?"
+  },
+  {
+    "test_id": 3,
+    "scenario_id": 1,
+    "scenario_name": "Failed UPI P2P Transfer",
+    "variation_type": "full_bank_name_alias",
+    "expected_eligible": true,
+    "user_message": "My State Bank of India account was debited for ₹12,000 on 1st December 2026 during a UPI transfer to my brother, but he never received it and auto-reversal hasn't happened yet."
+  },
+  {
+    "test_id": 4,
+    "scenario_id": 1,
+    "scenario_name": "Failed UPI P2P Transfer",
+    "variation_type": "ineligible_within_tat",
+    "expected_eligible": false,
+    "user_message": "Today morning I transferred Rs 1,500 to my roommate via ICICI UPI. Money was deducted immediately, still showing pending. Will I get Rs 100 compensation?"
+  },
+  {
+    "test_id": 5,
+    "scenario_id": 1,
+    "scenario_name": "Failed UPI P2P Transfer",
+    "variation_type": "missing_date",
+    "expected_eligible": false,
+    "user_message": "I did a UPI P2P transfer of Rs 8,000 from Axis Bank to my cousin and it failed after debiting. Still waiting for reversal."
+  },
+  {
+    "test_id": 6,
+    "scenario_id": 1,
+    "scenario_name": "Failed UPI P2P Transfer",
+    "variation_type": "missing_amount",
+    "expected_eligible": false,
+    "user_message": "On 20th November my Kotak Bank UPI transfer to a friend failed, money got deducted and still not reversed after two weeks."
+  },
+  {
+    "test_id": 7,
+    "scenario_id": 1,
+    "scenario_name": "Failed UPI P2P Transfer",
+    "variation_type": "no_bank_mentioned",
+    "expected_eligible": true,
+    "user_message": "Transferred 6500 rupees on 29 Nov 2026 to my sister's UPI ID. Failed transaction, balance deducted, no auto-refund received till date."
+  },
+  {
+    "test_id": 8,
+    "scenario_id": 1,
+    "scenario_name": "Failed UPI P2P Transfer",
+    "variation_type": "exception_wrong_vpa",
+    "expected_eligible": false,
+    "user_message": "On 22 Nov 2026 I accidentally typed the wrong UPI ID and sent Rs 3,200 from BOB account. Bank says it went to someone else's valid VPA. Can I get compensation?"
+  },
+  {
+    "test_id": 9,
+    "scenario_id": 1,
+    "scenario_name": "Failed UPI P2P Transfer",
+    "variation_type": "boundary_exact_t_plus_2",
+    "expected_eligible": true,
+    "user_message": "Paid Rs 500 to a friend on 3 Dec 2026 via Canara Bank BHIM UPI. Amount deducted, beneficiary didn't get it, and it's past T+1 with no reversal."
+  },
+  {
+    "test_id": 10,
+    "scenario_id": 2,
+    "scenario_name": "Failed UPI P2M (Merchant)",
+    "variation_type": "eligible_clear_tat_exceeded",
+    "expected_eligible": true,
+    "user_message": "I scanned a QR code at Reliance Smart store on 20 Nov 2026 and paid Rs 3,450 via HDFC UPI. Money was debited from my account, merchant didn't receive confirmation, and no refund yet."
+  },
+  {
+    "test_id": 11,
+    "scenario_id": 2,
+    "scenario_name": "Failed UPI P2M (Merchant)",
+    "variation_type": "ecommerce_upi_merchant",
+    "expected_eligible": true,
+    "user_message": "Ordered groceries on Swiggy Instamart on 24 Nov 2026 for ₹1,899 using ICICI Bank UPI. Payment failed on app, amount deducted, still not credited back after 11 days."
+  },
+  {
+    "test_id": 12,
+    "scenario_id": 2,
+    "scenario_name": "Failed UPI P2M (Merchant)",
+    "variation_type": "ineligible_within_t5_tat",
+    "expected_eligible": false,
+    "user_message": "Paid Rs 950 at a petrol pump via SBI UPI on 3 December 2026. The machine showed failed so I paid cash, money is still stuck after 2 days. Can I claim compensation?"
+  },
+  {
+    "test_id": 13,
+    "scenario_id": 2,
+    "scenario_name": "Failed UPI P2M (Merchant)",
+    "variation_type": "hinglish_colloquial",
+    "expected_eligible": true,
+    "user_message": "22 Nov ko Zomato pe 750 rs pay kiya Axis Bank UPI se, order fail ho gaya par paise kat gaye aur 13 din ho gaye refund nahi mila."
+  },
+  {
+    "test_id": 14,
+    "scenario_id": 2,
+    "scenario_name": "Failed UPI P2M (Merchant)",
+    "variation_type": "irctc_merchant_payment",
+    "expected_eligible": true,
+    "user_message": "Booked an IRCTC train ticket on 18 Nov 2026 for Rs 2,640 using IndusInd Bank UPI. Ticket wasn't booked, money debited, still waiting for reversal."
+  },
+  {
+    "test_id": 15,
+    "scenario_id": 2,
+    "scenario_name": "Failed UPI P2M (Merchant)",
+    "variation_type": "missing_date",
+    "expected_eligible": false,
+    "user_message": "Amazon UPI payment of Rs 14,999 from my Yes Bank account failed during checkout, money deducted and hasn't come back for over a week."
+  },
+  {
+    "test_id": 16,
+    "scenario_id": 2,
+    "scenario_name": "Failed UPI P2M (Merchant)",
+    "variation_type": "missing_amount",
+    "expected_eligible": false,
+    "user_message": "Paid a shopkeeper via QR code on 19 Nov 2026 from IDFC First Bank, payment failed on his soundbox, amount still not reversed."
+  },
+  {
+    "test_id": 17,
+    "scenario_id": 2,
+    "scenario_name": "Failed UPI P2M (Merchant)",
+    "variation_type": "no_bank_mentioned",
+    "expected_eligible": true,
+    "user_message": "Merchant QR payment of ₹4,200 at a medical shop failed on 21 November 2026. Account debited, merchant didn't get it, reversal pending for 14 days."
+  },
+  {
+    "test_id": 18,
+    "scenario_id": 2,
+    "scenario_name": "Failed UPI P2M (Merchant)",
+    "variation_type": "boundary_exact_t5",
+    "expected_eligible": false,
+    "user_message": "Paid Rs 1,200 to a restaurant merchant via Paytm UPI from PNB on 30 Nov 2026. Today is day 5 and reversal hasn't happened yet."
+  },
+  {
+    "test_id": 19,
+    "scenario_id": 3,
+    "scenario_name": "Failed IMPS",
+    "variation_type": "eligible_clear_tat_exceeded",
+    "expected_eligible": true,
+    "user_message": "I initiated an IMPS transfer of Rs 25,000 from my ICICI Bank netbanking on 26 Nov 2026. The amount was debited but the beneficiary never received it and no reversal happened after T+1."
+  },
+  {
+    "test_id": 20,
+    "scenario_id": 3,
+    "scenario_name": "Failed IMPS",
+    "variation_type": "full_bank_name_alias",
+    "expected_eligible": true,
+    "user_message": "Transferred ₹40,000 via IMPS from Bank of Baroda on 1 Dec 2026. Status shows failed, funds deducted, still not refunded."
+  },
+  {
+    "test_id": 21,
+    "scenario_id": 3,
+    "scenario_name": "Failed IMPS",
+    "variation_type": "hinglish_colloquial",
+    "expected_eligible": true,
+    "user_message": "SBI YONO se 30 Nov ko IMPS kiya tha 15000 ka, samne wale ke account me nahi pahuncha aur mere se kat gaya, abhi tak wapas nahi aaya."
+  },
+  {
+    "test_id": 22,
+    "scenario_id": 3,
+    "scenario_name": "Failed IMPS",
+    "variation_type": "ineligible_within_tat",
+    "expected_eligible": false,
+    "user_message": "Did an IMPS transfer of Rs 10,000 from HDFC Bank 3 hours ago on 5 Dec 2026. Money debited, recipient hasn't got it yet. Am I eligible for Rs 100/day?"
+  },
+  {
+    "test_id": 23,
+    "scenario_id": 3,
+    "scenario_name": "Failed IMPS",
+    "variation_type": "exception_wrong_account_details",
+    "expected_eligible": false,
+    "user_message": "On 24 Nov 2026 I sent Rs 18,000 via IMPS from Kotak Bank but entered a closed beneficiary account number. Reversal is delayed by 4 days."
+  },
+  {
+    "test_id": 24,
+    "scenario_id": 3,
+    "scenario_name": "Failed IMPS",
+    "variation_type": "no_bank_mentioned",
+    "expected_eligible": true,
+    "user_message": "IMPS transaction of ₹50,000 failed on 28 November 2026. Money deducted from savings account, beneficiary account not credited, no auto-reversal after 7 days."
+  },
+  {
+    "test_id": 25,
+    "scenario_id": 3,
+    "scenario_name": "Failed IMPS",
+    "variation_type": "missing_amount",
+    "expected_eligible": false,
+    "user_message": "My IMPS transfer from Union Bank of India failed on 27 Nov 2026 and money is stuck without reversal."
+  },
+  {
+    "test_id": 26,
+    "scenario_id": 3,
+    "scenario_name": "Failed IMPS",
+    "variation_type": "missing_date",
+    "expected_eligible": false,
+    "user_message": "Axis Bank IMPS transfer of Rs 9,500 failed and wasn't credited to receiver, waiting for refund for 5 days."
+  },
+  {
+    "test_id": 27,
+    "scenario_id": 4,
+    "scenario_name": "Failed ATM Cash Withdrawal",
+    "variation_type": "eligible_clear_tat_exceeded",
+    "expected_eligible": true,
+    "user_message": "I tried withdrawing Rs 10,000 from an ATM on 20 Nov 2026 using my SBI debit card. No cash came out, I got an SMS saying Rs 10,000 debited, and it's still not reversed after 15 days."
+  },
+  {
+    "test_id": 28,
+    "scenario_id": 4,
+    "scenario_name": "Failed ATM Cash Withdrawal",
+    "variation_type": "other_bank_atm",
+    "expected_eligible": true,
+    "user_message": "Used my HDFC Bank ATM card at an ICICI ATM on 25 Nov 2026 to withdraw ₹5,000. Cash didn't dispense due to machine error, account got debited, no reversal yet."
+  },
+  {
+    "test_id": 29,
+    "scenario_id": 4,
+    "scenario_name": "Failed ATM Cash Withdrawal",
+    "variation_type": "hinglish_colloquial",
+    "expected_eligible": true,
+    "user_message": "19 Nov ko Canara Bank ke ATM se 8000 nikala tha, cash nahi nikla par account se 8000 cut gaya. Aaj tak refund nahi aaya bhai."
+  },
+  {
+    "test_id": 30,
+    "scenario_id": 4,
+    "scenario_name": "Failed ATM Cash Withdrawal",
+    "variation_type": "ineligible_within_tat",
+    "expected_eligible": false,
+    "user_message": "Yesterday on 4 Dec 2026, ATM failed to dispense Rs 4,000 cash using my Axis Bank card, amount got deducted. When do I get compensation?"
+  },
+  {
+    "test_id": 31,
+    "scenario_id": 4,
+    "scenario_name": "Failed ATM Cash Withdrawal",
+    "variation_type": "exception_late_complaint_30_days",
+    "expected_eligible": false,
+    "user_message": "My SBI ATM withdrawal of Rs 7,000 failed on 10 Oct 2026 without cash dispensed, but I am raising the complaint today after 56 days. Can I get Rs 100 per day?"
+  },
+  {
+    "test_id": 32,
+    "scenario_id": 4,
+    "scenario_name": "Failed ATM Cash Withdrawal",
+    "variation_type": "exception_international_atm",
+    "expected_eligible": false,
+    "user_message": "Used my ICICI debit card at an ATM in Dubai on 15 Nov 2026 for AED 500 (Rs 11,500). Cash did not come out, account debited, not reversed yet."
+  },
+  {
+    "test_id": 33,
+    "scenario_id": 4,
+    "scenario_name": "Failed ATM Cash Withdrawal",
+    "variation_type": "partial_cash_dispensed",
+    "expected_eligible": true,
+    "user_message": "Tried withdrawing Rs 15,000 at IDBI ATM on 22 Nov 2026. Machine dispensed zero notes and showed out of cash, account debited Rs 15,000, still waiting for auto-reversal."
+  },
+  {
+    "test_id": 34,
+    "scenario_id": 4,
+    "scenario_name": "Failed ATM Cash Withdrawal",
+    "variation_type": "missing_amount",
+    "expected_eligible": false,
+    "user_message": "ATM cash withdrawal failed at Kotak ATM on 21 Nov 2026, money debited from my account and hasn't come back in 14 days."
+  },
+  {
+    "test_id": 35,
+    "scenario_id": 4,
+    "scenario_name": "Failed ATM Cash Withdrawal",
+    "variation_type": "no_bank_mentioned",
+    "expected_eligible": true,
+    "user_message": "₹2,500 debited at ATM on 23 November 2026 without any cash coming out. Proactive reversal not done even after 12 days."
+  },
+  {
+    "test_id": 36,
+    "scenario_id": 7,
+    "scenario_name": "NACH/APBS - Credit Delay",
+    "variation_type": "eligible_clear_tat_exceeded",
+    "expected_eligible": true,
+    "user_message": "My company sent my dividend payout of Rs 15,000 via NACH on 28 Nov 2026. The clearing happened, but my HDFC Bank account has still not been credited even after 7 days."
+  },
+  {
+    "test_id": 37,
+    "scenario_id": 7,
+    "scenario_name": "NACH/APBS - Credit Delay",
+    "variation_type": "apbs_subsidy_delay",
+    "expected_eligible": true,
+    "user_message": "Government APBS Aadhaar-based scholarship credit of Rs 6,000 was released on 25 Nov 2026 to my SBI account, still not credited beyond T+1."
+  },
+  {
+    "test_id": 38,
+    "scenario_id": 7,
+    "scenario_name": "NACH/APBS - Credit Delay",
+    "variation_type": "salary_nach_credit_delay",
+    "expected_eligible": true,
+    "user_message": "Employer processed NACH salary credit of ₹55,000 on 1 Dec 2026, yet Bank of India hasn't credited my account even on 5 Dec."
+  },
+  {
+    "test_id": 39,
+    "scenario_id": 7,
+    "scenario_name": "NACH/APBS - Credit Delay",
+    "variation_type": "ineligible_within_tat",
+    "expected_eligible": false,
+    "user_message": "A NACH credit of Rs 4,000 was initiated yesterday on 4 Dec 2026 into my Axis Bank account. Today is T+1. Am I eligible for compensation?"
+  },
+  {
+    "test_id": 40,
+    "scenario_id": 7,
+    "scenario_name": "NACH/APBS - Credit Delay",
+    "variation_type": "hinglish_colloquial",
+    "expected_eligible": true,
+    "user_message": "Mere PNB account me 26 Nov ko APBS se LPG subsidy ka 900 rupaye aana tha, bank ne abhi tak credit nahi kiya hai."
+  },
+  {
+    "test_id": 41,
+    "scenario_id": 7,
+    "scenario_name": "NACH/APBS - Credit Delay",
+    "variation_type": "missing_date",
+    "expected_eligible": false,
+    "user_message": "My mutual fund dividend of Rs 12,500 via NACH credit has been delayed by ICICI Bank beyond T+1."
+  },
+  {
+    "test_id": 42,
+    "scenario_id": 7,
+    "scenario_name": "NACH/APBS - Credit Delay",
+    "variation_type": "missing_amount",
+    "expected_eligible": false,
+    "user_message": "NACH credit into my Union Bank account was due on 27 Nov 2026 and is still pending."
+  },
+  {
+    "test_id": 43,
+    "scenario_id": 7,
+    "scenario_name": "NACH/APBS - Credit Delay",
+    "variation_type": "no_bank_mentioned",
+    "expected_eligible": true,
+    "user_message": "Pension amount of Rs 22,000 sent via APBS on 30 Nov 2026 has not been credited to my bank account beyond T+1 calendar day."
+  },
+  {
+    "test_id": 44,
+    "scenario_id": 8,
+    "scenario_name": "NACH - Debit Despite Mandate Revocation",
+    "variation_type": "eligible_clear_tat_exceeded",
+    "expected_eligible": true,
+    "user_message": "I cancelled my NACH ECS mandate with HDFC Bank on 15 Nov 2026, yet they still debited Rs 8,500 on 25 Nov 2026 and haven't resolved or refunded it after 10 days."
+  },
+  {
+    "test_id": 45,
+    "scenario_id": 8,
+    "scenario_name": "NACH - Debit Despite Mandate Revocation",
+    "variation_type": "sip_nach_revoked",
+    "expected_eligible": true,
+    "user_message": "Revoked my mutual fund SIP NACH mandate in ICICI Bank last month, but ₹5,000 was wrongly debited on 28 Nov 2026 and not reversed beyond T+1."
+  },
+  {
+    "test_id": 46,
+    "scenario_id": 8,
+    "scenario_name": "NACH - Debit Despite Mandate Revocation",
+    "variation_type": "hinglish_colloquial",
+    "expected_eligible": true,
+    "user_message": "Maine SBI me NACH auto-debit stop karwaya tha, phir bhi 29 Nov ko 3200 rupaye kat gaye aur 6 din ho gaye wapas nahi kiye."
+  },
+  {
+    "test_id": 47,
+    "scenario_id": 8,
+    "scenario_name": "NACH - Debit Despite Mandate Revocation",
+    "variation_type": "loan_emi_closed_mandate",
+    "expected_eligible": true,
+    "user_message": "My loan was closed and NACH mandate revoked on 10 Nov 2026, still Axis Bank debited Rs 14,200 on 1 Dec 2026 and hasn't resolved it yet."
+  },
+  {
+    "test_id": 48,
+    "scenario_id": 8,
+    "scenario_name": "NACH - Debit Despite Mandate Revocation",
+    "variation_type": "ineligible_within_tat",
+    "expected_eligible": false,
+    "user_message": "I revoked my NACH mandate earlier, today on 5 Dec 2026 Kotak Bank debited Rs 2,000 by mistake and I just complained an hour ago."
+  },
+  {
+    "test_id": 49,
+    "scenario_id": 8,
+    "scenario_name": "NACH - Debit Despite Mandate Revocation",
+    "variation_type": "exception_not_properly_revoked",
+    "expected_eligible": false,
+    "user_message": "I told the gym merchant verbally to stop my auto-debit without submitting a NACH revocation form to BOB, and Rs 3,000 got debited on 26 Nov 2026."
+  },
+  {
+    "test_id": 50,
+    "scenario_id": 8,
+    "scenario_name": "NACH - Debit Despite Mandate Revocation",
+    "variation_type": "missing_date",
+    "expected_eligible": false,
+    "user_message": "Despite cancelling my NACH mandate, IDFC First Bank debited Rs 6,000 from my savings account and hasn't reversed it."
+  },
+  {
+    "test_id": 51,
+    "scenario_id": 8,
+    "scenario_name": "NACH - Debit Despite Mandate Revocation",
+    "variation_type": "no_bank_mentioned",
+    "expected_eligible": true,
+    "user_message": "Cancelled my NACH auto-debit mandate on 12 Nov, bank still debited ₹4,800 on 27 Nov 2026 and delay in resolution is now 8 days."
+  },
+  {
+    "test_id": 52,
+    "scenario_id": 11,
+    "scenario_name": "Cheque Paid After Stop-Payment",
+    "variation_type": "eligible_clear_stop_acknowledged",
+    "expected_eligible": true,
+    "user_message": "I gave a written stop-payment instruction for cheque #445120 on 20 Nov 2026 and got SBI's acknowledgement SMS, yet SBI cleared the cheque for Rs 45,000 on 28 Nov 2026."
+  },
+  {
+    "test_id": 53,
+    "scenario_id": 11,
+    "scenario_name": "Cheque Paid After Stop-Payment",
+    "variation_type": "netbanking_stop_payment",
+    "expected_eligible": true,
+    "user_message": "Blocked cheque number 109822 via HDFC NetBanking on 18 Nov 2026, got confirmation ref ID, but HDFC still honoured and debited ₹75,000 on 25 Nov 2026."
+  },
+  {
+    "test_id": 54,
+    "scenario_id": 11,
+    "scenario_name": "Cheque Paid After Stop-Payment",
+    "variation_type": "hinglish_colloquial",
+    "expected_eligible": true,
+    "user_message": "ICICI bank me 22 Nov ko cheque stop payment karwaya tha aur slip bhi mili thi, fir bhi 29 Nov ko 30000 ka cheque pass kar diya unhone!"
+  },
+  {
+    "test_id": 55,
+    "scenario_id": 11,
+    "scenario_name": "Cheque Paid After Stop-Payment",
+    "variation_type": "downstream_charges_impact",
+    "expected_eligible": true,
+    "user_message": "Axis Bank paid my stopped cheque of Rs 60,000 on 24 Nov 2026 even though I placed stop-payment on 19 Nov, causing my account to hit minimum balance penalty."
+  },
+  {
+    "test_id": 56,
+    "scenario_id": 11,
+    "scenario_name": "Cheque Paid After Stop-Payment",
+    "variation_type": "exception_stopped_after_clearance",
+    "expected_eligible": false,
+    "user_message": "Cheque of Rs 20,000 was presented and cleared at 10 AM on 28 Nov 2026 in Kotak Bank, and I submitted the stop-payment request at 2 PM same day."
+  },
+  {
+    "test_id": 57,
+    "scenario_id": 11,
+    "scenario_name": "Cheque Paid After Stop-Payment",
+    "variation_type": "missing_date",
+    "expected_eligible": false,
+    "user_message": "Bank of Baroda paid Rs 50,000 on a cheque for which I had already submitted an acknowledged stop-payment order."
+  },
+  {
+    "test_id": 58,
+    "scenario_id": 11,
+    "scenario_name": "Cheque Paid After Stop-Payment",
+    "variation_type": "missing_amount",
+    "expected_eligible": false,
+    "user_message": "On 27 Nov 2026 Canara Bank cleared a cheque despite my prior stop-payment instruction acknowledged on 21 Nov."
+  },
+  {
+    "test_id": 59,
+    "scenario_id": 11,
+    "scenario_name": "Cheque Paid After Stop-Payment",
+    "variation_type": "no_bank_mentioned",
+    "expected_eligible": true,
+    "user_message": "My bank acknowledged my stop-payment instruction on 15 Nov 2026, but still paid the ₹1,10,000 cheque on 26 Nov 2026."
+  },
+  {
+    "test_id": 60,
+    "scenario_id": 13,
+    "scenario_name": "Unauthorized Electronic Txn - Zero Liability",
+    "variation_type": "eligible_reported_same_day",
+    "expected_eligible": true,
+    "user_message": "Rs 48,000 was debited from my HDFC Bank account via unauthorized online transfer on 2 Dec 2026 without any OTP or fault from my side. I reported it to the bank within 2 hours."
+  },
+  {
+    "test_id": 61,
+    "scenario_id": 13,
+    "scenario_name": "Unauthorized Electronic Txn - Zero Liability",
+    "variation_type": "eligible_reported_within_3_days",
+    "expected_eligible": true,
+    "user_message": "My ICICI credit card was cloned and ₹35,000 was spent at an international POS on 29 Nov 2026. I never shared any OTP/PIN and reported it within 2 working days."
+  },
+  {
+    "test_id": 62,
+    "scenario_id": 13,
+    "scenario_name": "Unauthorized Electronic Txn - Zero Liability",
+    "variation_type": "bank_system_breach",
+    "expected_eligible": true,
+    "user_message": "Due to a third-party data breach, Rs 22,000 got debited from my SBI savings account on 1 Dec 2026. I alerted SBI customer care the very next day."
+  },
+  {
+    "test_id": 63,
+    "scenario_id": 13,
+    "scenario_name": "Unauthorized Electronic Txn - Zero Liability",
+    "variation_type": "hinglish_colloquial",
+    "expected_eligible": true,
+    "user_message": "3 Dec ko mere Axis Bank account se bina kisi OTP ke 19500 kat gaye, maine turant 1 ghante me bank ko call karke block karwa diya. Kya pura paisa wapas milega?"
+  },
+  {
+    "test_id": 64,
+    "scenario_id": 13,
+    "scenario_name": "Unauthorized Electronic Txn - Zero Liability",
+    "variation_type": "ineligible_otp_shared_negligence",
+    "expected_eligible": false,
+    "user_message": "On 1 Dec 2026 a scammer called me posing as bank staff and I told him the OTP, then Rs 30,000 got debited from my Kotak account. I reported it within 1 day."
+  },
+  {
+    "test_id": 65,
+    "scenario_id": 13,
+    "scenario_name": "Unauthorized Electronic Txn - Zero Liability",
+    "variation_type": "ineligible_reported_after_3_days",
+    "expected_eligible": false,
+    "user_message": "An unauthorized transaction of Rs 25,000 happened on my RBL Bank card on 20 Nov 2026 due to third-party breach, and I reported it 6 working days later on 28 Nov."
+  },
+  {
+    "test_id": 66,
+    "scenario_id": 13,
+    "scenario_name": "Unauthorized Electronic Txn - Zero Liability",
+    "variation_type": "missing_date",
+    "expected_eligible": false,
+    "user_message": "Someone stole Rs 60,000 from my IndusInd Bank account electronically without my fault or OTP, and I reported it immediately."
+  },
+  {
+    "test_id": 67,
+    "scenario_id": 13,
+    "scenario_name": "Unauthorized Electronic Txn - Zero Liability",
+    "variation_type": "missing_amount",
+    "expected_eligible": false,
+    "user_message": "On 3 Dec 2026 an unauthorized electronic debit happened on my Federal Bank account without OTP, reported within 24 hours."
+  },
+  {
+    "test_id": 68,
+    "scenario_id": 13,
+    "scenario_name": "Unauthorized Electronic Txn - Zero Liability",
+    "variation_type": "no_bank_mentioned",
+    "expected_eligible": true,
+    "user_message": "Fraudulent debit of ₹18,000 happened on 2 Dec 2026 due to third-party breach; I reported within 1 working day of getting the bank SMS alert."
+  },
+  {
+    "test_id": 69,
+    "scenario_id": 18,
+    "scenario_name": "Credit Card - Delayed Closure",
+    "variation_type": "eligible_clear_tat_exceeded",
+    "expected_eligible": true,
+    "user_message": "I cleared all my dues (zero balance) and requested closure of my HDFC Bank credit card on 10 Nov 2026. Even after 18 working days, the card is still active."
+  },
+  {
+    "test_id": 70,
+    "scenario_id": 18,
+    "scenario_name": "Credit Card - Delayed Closure",
+    "variation_type": "sbi_card_closure_delay",
+    "expected_eligible": true,
+    "user_message": "Submitted credit card cancellation request with SBI Card on 12 Nov 2026 with zero outstanding dues. Still not closed by 5 Dec 2026."
+  },
+  {
+    "test_id": 71,
+    "scenario_id": 18,
+    "scenario_name": "Credit Card - Delayed Closure",
+    "variation_type": "hinglish_colloquial",
+    "expected_eligible": true,
+    "user_message": "ICICI ka credit card close karwane ki request 5 Nov ko dali thi, koi due nahi hai zero balance hai, par 1 mahine baad bhi card band nahi kiya."
+  },
+  {
+    "test_id": 72,
+    "scenario_id": 18,
+    "scenario_name": "Credit Card - Delayed Closure",
+    "variation_type": "ineligible_within_7_working_days",
+    "expected_eligible": false,
+    "user_message": "Requested Axis Bank to close my credit card on 2 Dec 2026 with zero dues. Today is 5 Dec and it's still open. Do I get Rs 500 per day?"
+  },
+  {
+    "test_id": 73,
+    "scenario_id": 18,
+    "scenario_name": "Credit Card - Delayed Closure",
+    "variation_type": "exception_outstanding_dues",
+    "expected_eligible": false,
+    "user_message": "Requested Kotak credit card closure on 10 Nov 2026, though I still have Rs 4,500 unbilled EMI dues pending. Card is still not closed after 20 days."
+  },
+  {
+    "test_id": 74,
+    "scenario_id": 18,
+    "scenario_name": "Credit Card - Delayed Closure",
+    "variation_type": "no_amount_needed_zero_dues",
+    "expected_eligible": true,
+    "user_message": "RBL Bank credit card closure request placed on 14 Nov 2026 with Rs 0 outstanding balance; bank failed to close within 7 working days."
+  },
+  {
+    "test_id": 75,
+    "scenario_id": 18,
+    "scenario_name": "Credit Card - Delayed Closure",
+    "variation_type": "missing_date",
+    "expected_eligible": false,
+    "user_message": "I have zero dues on my Yes Bank credit card and asked them to close it, they are delaying closure beyond 7 working days."
+  },
+  {
+    "test_id": 76,
+    "scenario_id": 18,
+    "scenario_name": "Credit Card - Delayed Closure",
+    "variation_type": "no_bank_mentioned",
+    "expected_eligible": true,
+    "user_message": "Placed a request on 8 Nov 2026 to close my credit card with zero dues (Rs 0). Over 20 working days have passed and it's still open."
+  },
+  {
+    "test_id": 77,
+    "scenario_id": 19,
+    "scenario_name": "CIR / Credit-Report Correction Delay",
+    "variation_type": "eligible_clear_beyond_30_days",
+    "expected_eligible": true,
+    "user_message": "I raised a CIBIL credit report error dispute for an already closed loan of Rs 2,00,000 with HDFC Bank on 15 Oct 2026. Over 50 days have passed and neither the bank nor CIBIL has corrected it."
+  },
+  {
+    "test_id": 78,
+    "scenario_id": 19,
+    "scenario_name": "CIR / Credit-Report Correction Delay",
+    "variation_type": "cic_21_day_update_delay",
+    "expected_eligible": true,
+    "user_message": "Raised a credit score dispute with SBI on 20 Oct 2026 regarding a wrong Rs 15,000 overdue entry. 45 days later SBI still hasn't sent corrected data to the credit bureau."
+  },
+  {
+    "test_id": 79,
+    "scenario_id": 19,
+    "scenario_name": "CIR / Credit-Report Correction Delay",
+    "variation_type": "hinglish_colloquial",
+    "expected_eligible": true,
+    "user_message": "10 October ko ICICI bank me CIBIL report me galat loan entry hatane ki complaint ki thi, 55 din ho gaye abhi tak CIBIL update nahi hua."
+  },
+  {
+    "test_id": 80,
+    "scenario_id": 19,
+    "scenario_name": "CIR / Credit-Report Correction Delay",
+    "variation_type": "ineligible_within_30_days",
+    "expected_eligible": false,
+    "user_message": "Filed a CIBIL dispute with Axis Bank on 20 Nov 2026 for a wrong Rs 5,000 late payment mark. 15 days have passed. Can I claim Rs 100/day now?"
+  },
+  {
+    "test_id": 81,
+    "scenario_id": 19,
+    "scenario_name": "CIR / Credit-Report Correction Delay",
+    "variation_type": "exception_score_model_disagreement",
+    "expected_eligible": false,
+    "user_message": "My CIBIL score dropped from 780 to 740 on 10 Oct 2026 even though all my data is correct, I just disagree with how the credit bureau calculates my score."
+  },
+  {
+    "test_id": 82,
+    "scenario_id": 19,
+    "scenario_name": "CIR / Credit-Report Correction Delay",
+    "variation_type": "missing_date",
+    "expected_eligible": false,
+    "user_message": "Kotak Bank hasn't resolved my CIR credit report error dispute for Rs 50,000 even after more than 40 days."
+  },
+  {
+    "test_id": 83,
+    "scenario_id": 19,
+    "scenario_name": "CIR / Credit-Report Correction Delay",
+    "variation_type": "no_bank_mentioned",
+    "expected_eligible": true,
+    "user_message": "Disputed an incorrect Rs 30,000 overdue entry on my credit report on 18 Oct 2026. It has been 48 days and the correction is still unresolved."
+  },
+  {
+    "test_id": 84,
+    "scenario_id": 19,
+    "scenario_name": "CIR / Credit-Report Correction Delay",
+    "variation_type": "experian_cic_dispute",
+    "expected_eligible": true,
+    "user_message": "Raised a CIR correction complaint on 12 Oct 2026 with Bank of Baroda for a settled Rs 1,00,000 card showing active. Delay is now 54 days."
+  },
+  {
+    "test_id": 85,
+    "scenario_id": 20,
+    "scenario_name": "ATM Failure - POS/E-Commerce Card Txn",
+    "variation_type": "eligible_pos_swipe_failure",
+    "expected_eligible": true,
+    "user_message": "I swiped my HDFC debit card at a Croma POS machine on 22 Nov 2026 for Rs 18,500. The POS terminal declined it, merchant got no confirmation, money got debited and not reversed after 13 days."
+  },
+  {
+    "test_id": 86,
+    "scenario_id": 20,
+    "scenario_name": "ATM Failure - POS/E-Commerce Card Txn",
+    "variation_type": "eligible_ecommerce_card_failure",
+    "expected_eligible": true,
+    "user_message": "Paid ₹6,999 on Flipkart using my SBI debit card on 24 Nov 2026. Checkout page timed out, Flipkart didn't confirm order, amount deducted and still pending after T+5."
+  },
+  {
+    "test_id": 87,
+    "scenario_id": 20,
+    "scenario_name": "ATM Failure - POS/E-Commerce Card Txn",
+    "variation_type": "hinglish_colloquial",
+    "expected_eligible": true,
+    "user_message": "21 Nov ko mall me shopping ke time ICICI card swipe kiya 4200 ka, machine me declined aaya par account se paise cut gaye aur 14 din baad bhi refund nahi aaya."
+  },
+  {
+    "test_id": 88,
+    "scenario_id": 20,
+    "scenario_name": "ATM Failure - POS/E-Commerce Card Txn",
+    "variation_type": "ineligible_within_t5_tat",
+    "expected_eligible": false,
+    "user_message": "Swiped my Axis Bank card at a supermarket POS for Rs 2,100 on 3 Dec 2026. Transaction failed on terminal, amount debited 2 days ago."
+  },
+  {
+    "test_id": 89,
+    "scenario_id": 20,
+    "scenario_name": "ATM Failure - POS/E-Commerce Card Txn",
+    "variation_type": "missing_date",
+    "expected_eligible": false,
+    "user_message": "My online e-commerce card transaction of Rs 11,000 via Kotak Bank failed at payment gateway, money debited and not reversed yet."
+  },
+  {
+    "test_id": 90,
+    "scenario_id": 20,
+    "scenario_name": "ATM Failure - POS/E-Commerce Card Txn",
+    "variation_type": "missing_amount",
+    "expected_eligible": false,
+    "user_message": "On 20 Nov 2026 my debit card swipe at a POS terminal in Delhi failed, IndusInd Bank debited my account and still hasn't reversed it."
+  },
+  {
+    "test_id": 91,
+    "scenario_id": 20,
+    "scenario_name": "ATM Failure - POS/E-Commerce Card Txn",
+    "variation_type": "no_bank_mentioned",
+    "expected_eligible": true,
+    "user_message": "POS card payment of ₹9,400 failed at a pharmacy on 25 Nov 2026; merchant never got confirmation and auto-reversal hasn't happened beyond T+5."
+  },
+  {
+    "test_id": 92,
+    "scenario_id": 20,
+    "scenario_name": "ATM Failure - POS/E-Commerce Card Txn",
+    "variation_type": "credit_card_pos_failure",
+    "expected_eligible": true,
+    "user_message": "My Yes Bank card was debited for Rs 14,000 at a hotel POS on 19 Nov 2026 even though the receipt printed Transaction Failed. Still not reversed."
+  },
+  {
+    "test_id": 93,
+    "scenario_id": 21,
+    "scenario_name": "Card to Card Transfer Failure",
+    "variation_type": "eligible_clear_tat_exceeded",
+    "expected_eligible": true,
+    "user_message": "I made a card-to-card fund transfer of Rs 12,000 from my SBI card to another Visa card on 29 Nov 2026. My card was debited, beneficiary card not credited, and no auto-reversal after T+1."
+  },
+  {
+    "test_id": 94,
+    "scenario_id": 21,
+    "scenario_name": "Card to Card Transfer Failure",
+    "variation_type": "credit_card_bill_card_to_card",
+    "expected_eligible": true,
+    "user_message": "Transferred ₹7,500 via card-to-card payment from HDFC Bank on 1 Dec 2026. Amount deducted, target card never received it, still pending on 5 Dec."
+  },
+  {
+    "test_id": 95,
+    "scenario_id": 21,
+    "scenario_name": "Card to Card Transfer Failure",
+    "variation_type": "hinglish_colloquial",
+    "expected_eligible": true,
+    "user_message": "28 Nov ko ICICI card se dusre card me 5000 bheje the card-to-card transfer se, mere card se kat gaya par dusre card me nahi aaya aur refund bhi nahi mila."
+  },
+  {
+    "test_id": 96,
+    "scenario_id": 21,
+    "scenario_name": "Card to Card Transfer Failure",
+    "variation_type": "ineligible_within_tat",
+    "expected_eligible": false,
+    "user_message": "Did a card-to-card transfer of Rs 3,000 today on 5 Dec 2026 via Axis Bank. Card got debited, recipient card not credited yet."
+  },
+  {
+    "test_id": 97,
+    "scenario_id": 21,
+    "scenario_name": "Card to Card Transfer Failure",
+    "variation_type": "exception_wrong_card_number",
+    "expected_eligible": false,
+    "user_message": "On 25 Nov 2026 I did a card-to-card transfer of Rs 10,000 from Kotak Bank but typed a wrong beneficiary card number that belongs to a closed card."
+  },
+  {
+    "test_id": 98,
+    "scenario_id": 21,
+    "scenario_name": "Card to Card Transfer Failure",
+    "variation_type": "missing_date",
+    "expected_eligible": false,
+    "user_message": "Card-to-card money transfer of Rs 8,000 from Canara Bank failed after debiting my card, still not reversed after T+1."
+  },
+  {
+    "test_id": 99,
+    "scenario_id": 21,
+    "scenario_name": "Card to Card Transfer Failure",
+    "variation_type": "missing_amount",
+    "expected_eligible": false,
+    "user_message": "On 30 Nov 2026 my card-to-card transfer via Bank of Baroda failed, beneficiary card not credited and auto-reversal hasn't happened."
+  },
+  {
+    "test_id": 100,
+    "scenario_id": 21,
+    "scenario_name": "Card to Card Transfer Failure",
+    "variation_type": "no_bank_mentioned",
+    "expected_eligible": true,
+    "user_message": "Card-to-card fund transfer of ₹16,000 failed on 27 Nov 2026. Source card debited, beneficiary card not credited, reversal delayed beyond T+1."
+  }
+]

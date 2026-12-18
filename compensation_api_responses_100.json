@@ -1,0 +1,277 @@
+{
+  "summary": {
+    "total_cases": 100,
+    "completed_cases": 10,
+    "success_count": 7,
+    "error_count": 3,
+    "eligibility_match_count": 7,
+    "eligibility_accuracy_pct": 70.0,
+    "avg_latency_ms": 865.9,
+    "min_latency_ms": 414.5,
+    "max_latency_ms": 2910.5,
+    "per_scenario": {
+      "1": {
+        "total": 9,
+        "success": 7,
+        "eligible_matched": 7
+      },
+      "2": {
+        "total": 1,
+        "success": 0,
+        "eligible_matched": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "test_id": 1,
+      "scenario_id": 1,
+      "scenario_name": "Failed UPI P2P Transfer",
+      "variation_type": "eligible_clear_tat_exceeded",
+      "expected_eligible": true,
+      "user_message": "I sent Rs 4,500 to my friend via Google Pay from my SBI account on 25 Nov 2026. The money got debited from my bank, transaction shows failed, and even after 10 days it is not reversed.",
+      "http_status": 200,
+      "eligibility_match": true,
+      "latency_ms": 2910.5,
+      "timing_headers": {
+        "embed_ms": "1254.9",
+        "search_ms": "0.2",
+        "llm_ms": "1649.6"
+      },
+      "api_response": {
+        "transaction_amount": "4500",
+        "transaction_date": "25 Nov 2026",
+        "compensation_eligible": true,
+        "compensation_amount": "Rs 1000 (10 days x Rs 100/day)",
+        "other_info": "Matched Rule 2 (Failed UPI P2P Transfer). The transaction failed on 25 Nov 2026, and the T+1 reversal deadline (26 Nov 2026) has passed. Compensation is calculated for the 10 days of delay from 26 Nov to 05 Dec 2026 (inclusive of the current date 06 Dec 2026 as the 10th day of delay beyond T+1).",
+        "bank_name": "SBI",
+        "links": {
+          "compensation_policy": "SBI.pdf",
+          "grievance_policy": "https://sbi.bank.in/documents/53471/263971/Customer+Rights+Grievance+Redressal+and+Compensation+Policy+2024%28Version+5%29.pdf/0200f401-cbc8-68d2-d1a7-a74d305d5332?t=1745317199634"
+        }
+      }
+    },
+    {
+      "test_id": 2,
+      "scenario_id": 1,
+      "scenario_name": "Failed UPI P2P Transfer",
+      "variation_type": "hinglish_colloquial",
+      "expected_eligible": true,
+      "user_message": "Bhai 28 november ko HDFC se PhonePe pe bhai ko 2000 bheje the, account se cut gaye par usko nahi mile aur abhi tak refund nahi aaya. Koi compensation milega?",
+      "http_status": 200,
+      "eligibility_match": true,
+      "latency_ms": 602.4,
+      "timing_headers": {
+        "embed_ms": "23.0",
+        "search_ms": "0.1",
+        "llm_ms": "569.8"
+      },
+      "api_response": {
+        "transaction_amount": "2000",
+        "transaction_date": "28 November 2026",
+        "compensation_eligible": true,
+        "compensation_amount": "Rs 800 (8 days x Rs 100/day)",
+        "other_info": "Matched Rule 2 (Failed UPI P2P Transfer). Transaction date 28 Nov 2026, T+1 deadline was 29 Nov 2026. As of 06 Dec 2026, there are 8 days of delay beyond T+1 (30 Nov to 06 Dec inclusive). No exceptions mentioned.",
+        "bank_name": "HDFC",
+        "links": {
+          "compensation_policy": "HDFC.pdf",
+          "grievance_policy": "https://www.hdfcbank.com/content/bbp/repositories/723fb80a-2dde-42a3-9793-7ae1be57c87f/?path=/Footer/Useful%20Links/Our%20Corporate%20Commitment/pdfs/Grievance_Redressal_Policy_Version_1_1_3.pdf"
+        }
+      }
+    },
+    {
+      "test_id": 3,
+      "scenario_id": 1,
+      "scenario_name": "Failed UPI P2P Transfer",
+      "variation_type": "full_bank_name_alias",
+      "expected_eligible": true,
+      "user_message": "My State Bank of India account was debited for ₹12,000 on 1st December 2026 during a UPI transfer to my brother, but he never received it and auto-reversal hasn't happened yet.",
+      "http_status": 500,
+      "eligibility_match": false,
+      "latency_ms": 812.0,
+      "timing_headers": {
+        "embed_ms": null,
+        "search_ms": null,
+        "llm_ms": null
+      },
+      "api_response": {
+        "error": "Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': 'max completion tokens reached before generating a valid document'}}"
+      }
+    },
+    {
+      "test_id": 4,
+      "scenario_id": 1,
+      "scenario_name": "Failed UPI P2P Transfer",
+      "variation_type": "ineligible_within_tat",
+      "expected_eligible": false,
+      "user_message": "Today morning I transferred Rs 1,500 to my roommate via ICICI UPI. Money was deducted immediately, still showing pending. Will I get Rs 100 compensation?",
+      "http_status": 200,
+      "eligibility_match": true,
+      "latency_ms": 519.7,
+      "timing_headers": {
+        "embed_ms": "17.0",
+        "search_ms": "0.1",
+        "llm_ms": "495.4"
+      },
+      "api_response": {
+        "transaction_amount": "1500",
+        "transaction_date": "06 Dec 2026",
+        "compensation_eligible": false,
+        "compensation_amount": "none",
+        "other_info": "Matched Rule 1 (Failed UPI P2P Transfer). Compensation is not eligible because the T+1 calendar day deadline has not yet passed as the transaction occurred on the current date (06 Dec 2026).",
+        "bank_name": "ICICI",
+        "links": {
+          "compensation_policy": "ICICI.pdf",
+          "grievance_policy": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/pdf/grievance-redressal-policy.pdf"
+        }
+      }
+    },
+    {
+      "test_id": 5,
+      "scenario_id": 1,
+      "scenario_name": "Failed UPI P2P Transfer",
+      "variation_type": "missing_date",
+      "expected_eligible": false,
+      "user_message": "I did a UPI P2P transfer of Rs 8,000 from Axis Bank to my cousin and it failed after debiting. Still waiting for reversal.",
+      "http_status": 200,
+      "eligibility_match": true,
+      "latency_ms": 414.5,
+      "timing_headers": {
+        "embed_ms": "14.6",
+        "search_ms": "0.2",
+        "llm_ms": "395.3"
+      },
+      "api_response": {
+        "transaction_amount": "8000",
+        "transaction_date": "none",
+        "compensation_eligible": false,
+        "compensation_amount": "none",
+        "other_info": "Matched Rule 1 (Failed UPI P2P Transfer). Compensation is not eligible because the transaction date is missing, making it impossible to verify if the T+1 calendar day deadline has passed.",
+        "bank_name": "Axis Bank",
+        "links": {
+          "compensation_policy": "https://mantr2024.sharepoint.com/:b:/s/Mantr-Global/IQD2pT-F6u4TToYJlM1C64r0Acq5BRtvlT7IjAaG7DdzpMw?e=y68a1k",
+          "grievance_policy": "https://www.axis.bank.in/docs/default-source/default-document-library/grievance-redressal/grievance-redressal-policy.pdf"
+        }
+      }
+    },
+    {
+      "test_id": 6,
+      "scenario_id": 1,
+      "scenario_name": "Failed UPI P2P Transfer",
+      "variation_type": "missing_amount",
+      "expected_eligible": false,
+      "user_message": "On 20th November my Kotak Bank UPI transfer to a friend failed, money got deducted and still not reversed after two weeks.",
+      "http_status": 200,
+      "eligibility_match": true,
+      "latency_ms": 497.7,
+      "timing_headers": {
+        "embed_ms": "15.2",
+        "search_ms": "0.1",
+        "llm_ms": "476.0"
+      },
+      "api_response": {
+        "transaction_amount": "none",
+        "transaction_date": "20 Nov 2026",
+        "compensation_eligible": false,
+        "compensation_amount": "none",
+        "other_info": "Matched Rule 1 (Failed UPI P2P Transfer). Compensation is not eligible because the transaction amount is missing from the complaint.",
+        "bank_name": "Kotak Bank",
+        "links": {
+          "compensation_policy": "Kotak.pdf",
+          "grievance_policy": "https://www.kotak.bank.in/content/dam/Kotak/Customer-Service/Important-Customer-Information/Banking-Policies/policy-for-grievance-redressal.pdf"
+        }
+      }
+    },
+    {
+      "test_id": 7,
+      "scenario_id": 1,
+      "scenario_name": "Failed UPI P2P Transfer",
+      "variation_type": "no_bank_mentioned",
+      "expected_eligible": true,
+      "user_message": "Transferred 6500 rupees on 29 Nov 2026 to my sister's UPI ID. Failed transaction, balance deducted, no auto-refund received till date.",
+      "http_status": 200,
+      "eligibility_match": true,
+      "latency_ms": 604.2,
+      "timing_headers": {
+        "embed_ms": "33.6",
+        "search_ms": "0.1",
+        "llm_ms": "568.7"
+      },
+      "api_response": {
+        "transaction_amount": "6500",
+        "transaction_date": "29 Nov 2026",
+        "compensation_eligible": true,
+        "compensation_amount": "Rs 700 (7 days x Rs 100/day)",
+        "other_info": "Matched Rule 1 (Failed UPI P2P Transfer). T+1 deadline was 30 Nov 2026. Delay from 01 Dec 2026 to 06 Dec 2026 is 7 days.",
+        "bank_name": null,
+        "links": null
+      }
+    },
+    {
+      "test_id": 8,
+      "scenario_id": 1,
+      "scenario_name": "Failed UPI P2P Transfer",
+      "variation_type": "exception_wrong_vpa",
+      "expected_eligible": false,
+      "user_message": "On 22 Nov 2026 I accidentally typed the wrong UPI ID and sent Rs 3,200 from BOB account. Bank says it went to someone else's valid VPA. Can I get compensation?",
+      "http_status": 200,
+      "eligibility_match": true,
+      "latency_ms": 512.2,
+      "timing_headers": {
+        "embed_ms": "33.7",
+        "search_ms": "0.1",
+        "llm_ms": "472.6"
+      },
+      "api_response": {
+        "transaction_amount": "3200",
+        "transaction_date": "22 Nov 2026",
+        "compensation_eligible": false,
+        "compensation_amount": "none",
+        "other_info": "Matched Rule 1 (Failed UPI P2P Transfer), but compensation is not eligible because the exception 'wrong VPA' applies, as the user admitted to typing the wrong UPI ID.",
+        "bank_name": "BOB",
+        "links": {
+          "compensation_policy": "BoB.pdf",
+          "grievance_policy": "https://ifsc.bankofbaroda.bank.in/-/media/project/bob/countrywebsites/ifsc/uploader/grievance-redressal-policy-ifscbu-02-05.pdf"
+        }
+      }
+    },
+    {
+      "test_id": 9,
+      "scenario_id": 1,
+      "scenario_name": "Failed UPI P2P Transfer",
+      "variation_type": "boundary_exact_t_plus_2",
+      "expected_eligible": true,
+      "user_message": "Paid Rs 500 to a friend on 3 Dec 2026 via Canara Bank BHIM UPI. Amount deducted, beneficiary didn't get it, and it's past T+1 with no reversal.",
+      "http_status": 500,
+      "eligibility_match": false,
+      "latency_ms": 916.2,
+      "timing_headers": {
+        "embed_ms": null,
+        "search_ms": null,
+        "llm_ms": null
+      },
+      "api_response": {
+        "error": "Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': 'max completion tokens reached before generating a valid document'}}"
+      }
+    },
+    {
+      "test_id": 10,
+      "scenario_id": 2,
+      "scenario_name": "Failed UPI P2M (Merchant)",
+      "variation_type": "eligible_clear_tat_exceeded",
+      "expected_eligible": true,
+      "user_message": "I scanned a QR code at Reliance Smart store on 20 Nov 2026 and paid Rs 3,450 via HDFC UPI. Money was debited from my account, merchant didn't receive confirmation, and no refund yet.",
+      "http_status": 500,
+      "eligibility_match": false,
+      "latency_ms": 816.1,
+      "timing_headers": {
+        "embed_ms": null,
+        "search_ms": null,
+        "llm_ms": null
+      },
+      "api_response": {
+        "error": "Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': 'max completion tokens reached before generating a valid document'}}"
+      }
+    }
+  ]
+}

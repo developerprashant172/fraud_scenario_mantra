@@ -10,12 +10,39 @@ class LocalVectorStore:
     Ultra-fast in-memory vector store for pre-indexed scenarios.
     Executes cosine similarity search in ~1-2 milliseconds without network round-trips.
     """
-    def __init__(self, cache_path: str = "fraud_scenarios_cache.json"):
+    def __init__(self, cache_path: str = "fraud_scenarios_cache.json", auto_load: bool = True):
         self.cache_path = cache_path
         self.scenarios = []
         self.vectors = None
         self.norms = None
-        self.load()
+        self.source = "unloaded"
+        if auto_load:
+            self.load()
+
+    def _index_records(self, records: list, source: str) -> bool:
+        raw_vectors = [s["vector"] for s in records if "vector" in s and s["vector"]]
+        if not raw_vectors:
+            logger.warning(f"No vectors found in {source}; index remains empty.")
+            return False
+
+        vectors = np.array(raw_vectors, dtype=np.float32)
+        norms = np.linalg.norm(vectors, axis=1)
+        norms[norms == 0] = 1e-10
+
+        # Atomic swap
+        self.scenarios = [s for s in records if "vector" in s and s["vector"]]
+        self.vectors = vectors
+        self.norms = norms
+        self.source = source
+        logger.info(f"Loaded {len(self.scenarios)} scenarios into in-memory vector index ({source}).")
+        return True
+
+    def load_from_records(self, records: list, source: str = "Postgres-Hydrated-Memory") -> bool:
+        try:
+            return self._index_records(records, source=source)
+        except Exception as e:
+            logger.error(f"Failed to index records from {source}: {e}")
+            return False
 
     def load(self):
         if not os.path.exists(self.cache_path):
@@ -24,18 +51,8 @@ class LocalVectorStore:
 
         try:
             with open(self.cache_path, "r", encoding="utf-8") as f:
-                self.scenarios = json.load(f)
-
-            raw_vectors = [s["vector"] for s in self.scenarios if "vector" in s]
-            self.vectors = np.array(raw_vectors, dtype=np.float32)
-            
-            # Precompute L2 norms for cosine similarity
-            self.norms = np.linalg.norm(self.vectors, axis=1)
-            # Prevent division by zero
-            self.norms[self.norms == 0] = 1e-10
-
-            logger.info(f"Loaded {len(self.scenarios)} scenarios into in-memory vector index.")
-            return True
+                records = json.load(f)
+            return self._index_records(records, source="Local-In-Memory")
         except Exception as e:
             logger.error(f"Failed to load vector cache from {self.cache_path}: {e}")
             return False
@@ -69,12 +86,15 @@ class LocalVectorStore:
             sim = round(float(scores[idx]), 4)
             formatted.append({
                 "id": str(s.get("id", idx)),
+                "rule_id": s.get("rule_id"),
+                "rule_code": s.get("rule_code"),
                 "similarity": sim,
                 "metadata": s.get("metadata", {})
             })
 
         return formatted
 
-# Global singleton instance
-fraud_vector_store = LocalVectorStore()
+# Global singleton instances
+fraud_vector_store = LocalVectorStore("fraud_scenarios_cache.json")
+comp_vector_store = LocalVectorStore("compensation_rules_cache.json")
 

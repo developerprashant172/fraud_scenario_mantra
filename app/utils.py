@@ -20,10 +20,7 @@ ZILLIZ_ENDPOINT = os.getenv("ZILLIZ_ENDPOINT")
 ZILLIZ_TOKEN = os.getenv("ZILLIZ_API_KEY")
 ZILLIZ_COLLECTION = os.getenv("MILVUS_COLLECTION", "fraud_scenarios")
 
-if not OPENAI_API_KEY:
-    raise RuntimeError("OPENAI_API_KEY not set in .env")
-
-client = OpenAI(api_key=OPENAI_API_KEY)
+client = OpenAI(api_key=OPENAI_API_KEY) if OPENAI_API_KEY else None
 
 # Shared high-performance HTTP client with persistent connection pooling
 shared_http_client = httpx.AsyncClient(
@@ -34,6 +31,8 @@ shared_http_client = httpx.AsyncClient(
 
 def get_embedding(text: str):
     """Return embedding vector for the given text using OpenAI embeddings API."""
+    if client is None:
+        raise RuntimeError("OPENAI_API_KEY not set in .env")
     resp = client.embeddings.create(model=EMBED_MODEL, input=text)
     return resp.data[0].embedding
 
@@ -191,27 +190,89 @@ def calculate_compensation(calc_text: str, user_text: str):
 BANK_POLICY_PATH = "bank_policy.csv"
 if os.path.exists(BANK_POLICY_PATH):
     BANK_POLICY_DF = pd.read_csv(BANK_POLICY_PATH)
-    BANK_POLICY_DF["Bank Name"] = BANK_POLICY_DF["Bank Name"].str.lower().str.strip()
+    BANK_POLICY_DF = BANK_POLICY_DF.dropna(subset=["Bank Name"]).copy()
+    BANK_POLICY_DF["Bank Name Clean"] = (
+        BANK_POLICY_DF["Bank Name"].astype(str).str.lower().str.strip()
+    )
 else:
     BANK_POLICY_DF = None
+
+BANK_ALIASES = {
+    "state bank of india": "sbi",
+    "sbi card": "sbi",
+    "sbi yono": "sbi",
+    "hdfc bank": "hdfc",
+    "icici bank": "icici",
+    "bank of baroda": "bob",
+    "union bank of india": "ubi",
+    "union bank": "ubi",
+    "bank of india": "boi",
+    "central bank of india": "cbi",
+    "federal bank": "fbi",
+    "kotak mahindra bank": "kotak",
+    "kotak mahindra": "kotak",
+    "kotak bank": "kotak",
+    "idfc first bank": "idfc",
+    "idfc first": "idfc",
+    "idfc bank": "idfc",
+    "yes bank": "yes",
+    "rbl bank": "rbl",
+    "canara bank": "canara",
+    "indusind bank": "indusind",
+    "idbi bank": "idbi",
+    "bandhan bank": "bandhan",
+    "bank of maharashtra": "bank of maha",
+    "indian overseas bank": "indian overseas bank",
+    "iob": "indian overseas bank",
+    "karur vysya bank": "kvb",
+    "city union bank": "cub",
+    "tamilnad mercantile bank": "tmb",
+    "au small finance bank": "au small finance",
+    "dhanlaxmi bank": "dhanlaxmi",
+    "fino payments bank": "fino",
+    "equitas small finance bank": "equitas",
+    "suryoday small finance bank": "suryodaya",
+    "j&k bank": "j&k bank",
+    "jammu and kashmir bank": "j&k bank",
+    "ippb": "indian post payments bank",
+    "india post payments bank": "indian post payments bank",
+}
+
+
+def _clean_csv_val(val):
+    if val is None or pd.isna(val):
+        return None
+    s = str(val).strip()
+    return s if s and s.lower() != "nan" else None
 
 
 def lookup_bank_links(bank_name: str):
     if BANK_POLICY_DF is None or not bank_name:
         return None
-    
-    BANK_POLICY_DF["Bank Name Clean"] = (
-        BANK_POLICY_DF["Bank Name"]
-        .astype(str)
-        .str.lower()
-        .str.strip()
-    )
+
     name_clean = bank_name.lower().strip()
-    row = BANK_POLICY_DF[BANK_POLICY_DF["Bank Name Clean"].str.contains(name_clean)]
+    target = BANK_ALIASES.get(name_clean, name_clean)
+
+    # 1. Exact match on cleaned bank name
+    row = BANK_POLICY_DF[BANK_POLICY_DF["Bank Name Clean"] == target]
+
+    # 2. Substring match: CSV name contains target
+    if row.empty:
+        row = BANK_POLICY_DF[BANK_POLICY_DF["Bank Name Clean"].str.contains(re.escape(target), na=False)]
+
+    # 3. Reverse word/substring match: input name contains CSV name (e.g. "axis bank" contains "axis", "hdfc bank" contains "hdfc")
+    if row.empty:
+        tokens = set(re.findall(r"[a-z0-9&]+", target))
+        mask = BANK_POLICY_DF["Bank Name Clean"].apply(
+            lambda csv_name: csv_name in tokens or (len(csv_name) >= 3 and csv_name in target)
+        )
+        row = BANK_POLICY_DF[mask]
+
     if row.empty:
         return None
+
     r = row.iloc[0]
     return {
-        "compensation_policy": r.get("Compensataion Policy Link", None),
-        "grievance_policy": r.get("Grievance redressal policy", None)
+        "compensation_policy": _clean_csv_val(r.get("Compensataion Policy Link")),
+        "grievance_policy": _clean_csv_val(r.get("Grievance redressal policy"))
     }
